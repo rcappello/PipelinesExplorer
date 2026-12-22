@@ -9,6 +9,10 @@
 			"name": "Run Extension",
 			"type": "extensionHost",
 			"request": "launch",
+			// Attach to worker threads too: since VS Code 1.151 the extension host loads
+			// Windows system certificates in a worker that stays paused under F5, so every
+			// HTTPS request hangs (microsoft/vscode#353766).
+			"autoAttachChildProcesses": true,
 			"args": [
 				"--extensionDevelopmentPath=${workspaceFolder}"
 			],
@@ -21,6 +25,7 @@
 			"name": "Extension Tests",
 			"type": "extensionHost",
 			"request": "launch",
+			"autoAttachChildProcesses": true,
 			"args": [
 				"--extensionDevelopmentPath=${workspaceFolder}",
 				"--extensionTestsPath=${workspaceFolder}/out/test/extension.test"
