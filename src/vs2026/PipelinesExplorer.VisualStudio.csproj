@@ -60,7 +60,7 @@
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.18.*" />
 
     <!-- YAML parsing for pipeline analysis (templates / script tasks) -->
-    <PackageReference Include="YamlDotNet" Version="17.1.*" />
+    <PackageReference Include="YamlDotNet" Version="18.1.*" />
 
     <!--
       Pin MessagePack to the 2.5.x patch line that fixes CVE-2026-48506 and
