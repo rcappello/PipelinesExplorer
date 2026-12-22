@@ -515,13 +515,15 @@ public sealed class ScriptNode : TreeNodeViewModel
     public override bool CanOpen => !string.IsNullOrEmpty(Reference.FilePath)
         || (Reference.Inline && Reference.Line is int l && l > 0);
 
+    // Every name must exist in Microsoft.VisualStudio.Imaging.KnownMonikers: an
+    // unknown name renders no icon at all (e.g. BashFile / BATFile / AzureLogo).
     private static string IconForKind(ScriptKind kind, bool inline) => kind switch
     {
         ScriptKind.PowerShell => inline ? "KnownMonikers.PowershellInteractiveWindow" : "KnownMonikers.PowershellFile",
-        ScriptKind.Bash => "KnownMonikers.BashFile",
-        ScriptKind.Cmd => "KnownMonikers.BATFile",
+        ScriptKind.Bash => "KnownMonikers.TerminalReadWrite",
+        ScriptKind.Cmd => "KnownMonikers.Console",
         ScriptKind.Python => "KnownMonikers.PYFileNode",
-        ScriptKind.AzureCli => "KnownMonikers.AzureLogo",
+        ScriptKind.AzureCli => "KnownMonikers.Azure",
         _ => "KnownMonikers.Console",
     };
 

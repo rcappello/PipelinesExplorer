@@ -22,6 +22,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Fixed
 
 - Project descriptions that contain line breaks no longer stretch tree rows over several lines: the description next to the project name is collapsed to a single line, while the tooltip still shows the full original text.
+- Bash, `script:` / command-line and Azure CLI steps under **Scripts** were shown without an icon because they referenced image monikers that do not exist in Visual Studio. They now use the Terminal, Console and Azure icons respectively.
 
 ## [0.4.0] - 2026-08-05
 
