@@ -19,6 +19,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - The VSIX manifest and the extension metadata now link to the GitHub release notes for the installed version.
 
+### Fixed
+
+- Project descriptions that contain line breaks no longer stretch tree rows over several lines: the description next to the project name is collapsed to a single line, while the tooltip still shows the full original text.
+
 ## [0.4.0] - 2026-08-05
 
 > Per-organization PAT sign-in is now available end-to-end in the Visual Studio 2026 client.

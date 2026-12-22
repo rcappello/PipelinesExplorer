@@ -181,7 +181,7 @@ public sealed class ProjectNode : TreeNodeViewModel
         Organization = org;
         Project = project;
         Label = project.Name;
-        Description = project.Description;
+        Description = ToSingleLine(project.Description);
         Tooltip = project.Description ?? project.Name;
     }
 
@@ -190,6 +190,14 @@ public sealed class ProjectNode : TreeNodeViewModel
 
     [DataMember]
     public override string IconMoniker => "KnownMonikers.TeamProject";
+
+    // Project descriptions are free text and may contain line breaks; collapse all
+    // whitespace runs so the tree row stays one line high (full text stays in the tooltip).
+    private static string? ToSingleLine(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) { return null; }
+        return string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+    }
 }
 
 [DataContract]
