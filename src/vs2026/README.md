@@ -56,12 +56,13 @@ Pipelines
 
 ## Getting started
 
-1. Install the `.vsix` (double-click with VS 2026 closed, or use `VSIXInstaller.exe`):
+1. Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=RiccardoCappello.PipelinesExplorer-VisualStudio) (**Extensions → Manage Extensions**), or install a `.vsix` from [GitHub Releases](https://github.com/rcappello/PipelinesExplorer/releases) by double-clicking it with VS 2026 closed, or from the command line:
    ```powershell
-   & "$env:ProgramFiles\Microsoft Visual Studio\2026\Community\Common7\IDE\VSIXInstaller.exe" `
+   $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+   $vs = & $vswhere -prerelease -latest -format json | ConvertFrom-Json
+   & "$($vs.installationPath)\Common7\IDE\VSIXInstaller.exe" /instanceIds:$($vs.instanceId) `
        PipelinesExplorer.VisualStudio.vsix
    ```
-   (Or, once published, install from the Marketplace.)
 2. Restart Visual Studio 2026 and open **View → Other Windows → Pipelines Explorer**.
 3. Choose a sign-in method:
    - **Sign in with Microsoft** — uses MSAL with the Windows WAM broker. Recommended for organizations connected to Microsoft Entra ID.
@@ -253,16 +254,24 @@ The produced `.vsix` lands under `bin\Release\net10.0-windows\`. Double-click it
 
 ### Run / debug
 
-The project is set up for the standard Visual Studio Extensibility experimental-instance debug experience. From Visual Studio: open the solution, press <kbd>F5</kbd> — VS launches an experimental instance with the extension deployed. From CLI:
-
-```powershell
-dotnet build src\vs2026\PipelinesExplorer.VisualStudio.csproj -c Debug
-# install into the experimental hive, then launch VS:
-& "$env:ProgramFiles\Microsoft Visual Studio\2026\Community\Common7\IDE\VSIXInstaller.exe" `
-    /rootSuffix:Exp src\vs2026\bin\Debug\net10.0-windows\PipelinesExplorer.VisualStudio.vsix
-```
+The project is set up for the standard Visual Studio Extensibility experimental-instance debug experience. Open `PipelinesExplorer.VisualStudio.csproj` in Visual Studio 2026, select the **Visual Studio (Experimental Instance)** launch profile, and press <kbd>F5</kbd>: VS deploys the extension to the Experimental hive (`/rootSuffix Exp`) and launches it there. Your main Visual Studio instance and any Marketplace install are left untouched.
 
 Open the tool window from **View → Other Windows → Pipelines Explorer**.
+
+> [!NOTE]
+> Deployment to the Experimental hive happens only when the project is built **inside** Visual Studio (`DeployExtension` is guarded by `BuildingInsideVisualStudio` in the csproj). `dotnet build` from the CLI only produces the `.vsix`. `VSIXInstaller.exe /rootSuffix:Exp` does not work either: for VisualStudio.Extensibility extensions it ignores the root suffix and hands off to the Visual Studio Installer, which installs into the **main** instance.
+
+To install a CLI-built `.vsix` into your main instance instead (Visual Studio closed, administrator rights required):
+
+```powershell
+dotnet build src\vs2026\PipelinesExplorer.VisualStudio.csproj -c Release
+$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+$vs = & $vswhere -prerelease -latest -format json | ConvertFrom-Json
+& "$($vs.installationPath)\Common7\IDE\VSIXInstaller.exe" /instanceIds:$($vs.instanceId) `
+    src\vs2026\bin\Release\net10.0-windows\PipelinesExplorer.VisualStudio.vsix
+```
+
+`/instanceIds` is required when more than one Visual Studio instance is installed. Double-clicking the `.vsix` does the same thing interactively.
 
 ### Layout
 
@@ -306,11 +315,12 @@ The brand name **"Pipelines Explorer"** is intentionally not translated — it l
 Visual Studio exposes its UI culture via the `/LCID` command-line switch. Launch the experimental hive in the locale you want to test:
 
 ```powershell
-# Build first (CLI; F5 from VS also works for English)
-dotnet build src\vs2026\PipelinesExplorer.VisualStudio.csproj -c Debug
+# First deploy the current build to the Experimental hive by building (or pressing F5)
+# inside Visual Studio — see "Run / debug". A CLI `dotnet build` does not deploy.
 
 # Then launch the Experimental hive in the target language
-$devenv = "$env:ProgramFiles\Microsoft Visual Studio\2026\Community\Common7\IDE\devenv.exe"
+$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+$devenv = Join-Path (& $vswhere -prerelease -latest -property installationPath) 'Common7\IDE\devenv.exe'
 & $devenv /rootSuffix Exp /LCID 1040    # Italian
 ```
 
