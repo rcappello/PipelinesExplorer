@@ -6,9 +6,16 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-23
+
 ### Added
 
 - **`pipelinesExplorer.showProjectDescriptions`** setting (default `true`, under **Settings → Extensions → Pipelines Explorer**) to show or hide the Azure DevOps project description next to each project name. The full description stays in the tooltip, and changes apply immediately without refreshing the tree.
+
+### Maintenance
+
+- Development tooling updates with no effect on the installed extension: `@vscode/vsce` 4.1.1 (packaging now requires Node.js 22), plus lockfile-only bumps of transitive development dependencies flagged by Dependabot (`markdown-it`, `brace-expansion`, `undici`, `js-yaml`, `fast-uri`, `shell-quote`, `serialize-javascript`, `qs`, `cross-spawn`, `@azure/msal-node`, `@azure/identity`).
+- The extension debug configurations now set `autoAttachChildProcesses`, working around HTTPS requests hanging under F5 since VS Code 1.151 ([microsoft/vscode#353766](https://github.com/microsoft/vscode/issues/353766)).
 
 ## [0.4.0] - 2026-08-05
 

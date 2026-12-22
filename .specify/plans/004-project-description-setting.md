@@ -1,9 +1,9 @@
 # 004 — Setting to show or hide project descriptions
 
-> Status: **In progress**  
+> Status: **Done**  
 > Owner: @rcappello  
 > Created: 2026-12-22  
-> Last updated: 2026-12-22
+> Last updated: 2026-12-23
 
 ## 1. Context / problem
 
@@ -96,10 +96,10 @@ Today neither client exposes any setting.
 Per the matrix in
 [project.instructions.md](../../.github/instructions/project.instructions.md):
 
-- VS Code: **Minor** — new `contributes.configuration` entry (new capability).
+- VS Code: shipped in **0.4.1** at the developer's request, aligned with VS 2026 (semver would suggest a minor: new `contributes.configuration` entry).
 - VS 2026: shipped in **0.4.1** at the developer's request (semver would
   suggest a minor).
-- Action: do not bump until the author confirms.
+- Action: author confirmed 0.4.1 for both clients on 2026-12-23.
 
 ## 10. Change log (filled during implementation)
 
@@ -108,3 +108,5 @@ Per the matrix in
   (2 new). VS 2026: Release build green; `settingsRegistration.json` and all
   locale `string-resources.json` verified inside the VSIX. Manual smoke
   pending.
+- 2026-12-23 — Manual smoke passed in both clients (VS 2026 Experimental hive,
+  VS Code Insiders Extension Development Host). Released as 0.4.1 in both.
