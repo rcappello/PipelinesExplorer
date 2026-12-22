@@ -8,6 +8,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-22
+
+### Security
+
+- Upgrade `YamlDotNet` (used to analyze pipeline YAML for templates and script tasks) from `17.1.0` to `18.1.2`. Clears the high-severity advisory [GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h) reported by `dotnet restore` (`NU1903`). The only breaking change in the 18.x line affects custom `ITypeInspector` implementations, which the extension does not use.
+- Bump the explicit `MessagePack` / `MessagePack.Annotations` override from `2.5.302` to `2.5.303`, staying on the `2.5.x` patch line required by the Extensibility SDK.
+
+### Changed
+
+- The VSIX manifest and the extension metadata now link to the GitHub release notes for the installed version.
+
 ## [0.4.0] - 2026-08-05
 
 > Per-organization PAT sign-in is now available end-to-end in the Visual Studio 2026 client.

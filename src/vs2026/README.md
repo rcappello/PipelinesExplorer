@@ -238,7 +238,7 @@ This section is for developers building, debugging or extending the extension.
 | SDK | [Microsoft.VisualStudio.Extensibility 17.13](https://learn.microsoft.com/visualstudio/extensibility/visualstudio.extensibility/) (out-of-process) |
 | Runtime | `.NET 10` (`net10.0-windows`), WPF Remote UI |
 | Auth | MSAL 4.66 + WAM broker, ADO PAT |
-| YAML | `YamlDotNet 15.1` (`RepresentationModel`) |
+| YAML | `YamlDotNet 18.1` (`RepresentationModel`) |
 | State | JSON file under `%LocalAppData%\PipelinesExplorer\` |
 
 ### Build
