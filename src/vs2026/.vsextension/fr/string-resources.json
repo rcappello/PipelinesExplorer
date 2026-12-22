@@ -6,5 +6,8 @@
   "PipelinesExplorer.Command.SignOut.DisplayName": "Pipelines Explorer : Se déconnecter",
   "PipelinesExplorer.Command.SelectTenant.DisplayName": "Pipelines Explorer : Sélectionner un locataire Microsoft",  "PipelinesExplorer.Command.AddOrganization.DisplayName": "Pipelines Explorer : Ajouter une organisation Azure DevOps…",  "PipelinesExplorer.Command.Refresh.DisplayName": "Pipelines Explorer : Actualiser",
   "PipelinesExplorer.Command.Reset.DisplayName": "Pipelines Explorer : Réinitialiser tous les paramètres",
-  "PipelinesExplorer.Command.ShowLogs.DisplayName": "Pipelines Explorer : Afficher les journaux"
+  "PipelinesExplorer.Command.ShowLogs.DisplayName": "Pipelines Explorer : Afficher les journaux",
+  "PipelinesExplorer.Settings.Category.DisplayName": "Pipelines Explorer",
+  "PipelinesExplorer.Settings.ShowProjectDescriptions.DisplayName": "Afficher les descriptions des projets",
+  "PipelinesExplorer.Settings.ShowProjectDescriptions.Description": "Affiche la description du projet Azure DevOps à côté du nom de chaque projet dans l'arborescence. La description complète reste toujours disponible dans l'info-bulle."
 }

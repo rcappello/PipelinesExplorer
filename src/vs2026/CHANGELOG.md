@@ -10,6 +10,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [0.4.1] - 2026-12-22
 
+### Added
+
+- **Show project descriptions** setting under **Tools → Options → Pipelines Explorer** (`pipelinesExplorer.showProjectDescriptions`, on by default) to show or hide the Azure DevOps project description next to each project name. The full description stays in the tooltip, and changes apply immediately without refreshing the tree. Uses the VisualStudio.Extensibility Settings API, which is still in preview in SDK 17.14.
+
 ### Security
 
 - Upgrade `YamlDotNet` (used to analyze pipeline YAML for templates and script tasks) from `17.1.0` to `18.1.2`. Clears the high-severity advisory [GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h) reported by `dotnet restore` (`NU1903`). The only breaking change in the 18.x line affects custom `ITypeInspector` implementations, which the extension does not use.

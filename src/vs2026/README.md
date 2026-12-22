@@ -108,6 +108,16 @@ All commands live under **Tools → Pipelines Explorer**, and most also have a c
 | Link / Unlink workspace folder | Available from the repository node context menu. |
 | Select branch… | Available from the repository node context menu. Overrides the branch from which YAML is read. |
 
+## Settings
+
+Open **Tools → Options** and search for *Pipelines Explorer*.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Show project descriptions** (`pipelinesExplorer.showProjectDescriptions`) | On | Show the Azure DevOps project description next to each project name. When off, only the name is shown; the full description stays available in the tooltip. Changes apply immediately, without refreshing the tree. |
+
+Settings are not affected by **Reset all settings**, which only clears the extension's stored sign-in and repository state.
+
 ## Languages
 
 The brand prefix **Pipelines Explorer** is preserved in every locale (untranslated).

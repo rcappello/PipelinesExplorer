@@ -8,6 +8,7 @@ import {
 	normalizeFilterTerm,
 	pipelineMatchesFilter,
 	PipelineNode,
+	ProjectNode,
 } from '../pipelinesTreeProvider';
 import type {
 	AdoOrganization,
@@ -79,6 +80,25 @@ suite('Filter helpers', () => {
 			assert.strictEqual(pipelineMatchesFilter(node, 'ci'), true);
 			assert.strictEqual(pipelineMatchesFilter(node, 'deploy'), false);
 		});
+	});
+});
+
+suite('ProjectNode description (plan 004)', () => {
+	const org: AdoOrganization = { accountId: 'a', accountName: 'org', accountUri: 'https://dev.azure.com/org' };
+	const project: AdoProject = { id: 'p1', name: 'proj', description: '[MS Internal]\nCatalog', url: '', state: 'wellFormed' };
+
+	test('hides the description when the setting is off, keeping it in the tooltip', () => {
+		const node = new ProjectNode(org, project, false);
+		assert.strictEqual(node.description, undefined);
+		assert.strictEqual(node.tooltip, project.description);
+	});
+
+	test('setDescriptionVisible toggles the description in place', () => {
+		const node = new ProjectNode(org, project, false);
+		node.setDescriptionVisible(true);
+		assert.strictEqual(node.description, project.description);
+		node.setDescriptionVisible(false);
+		assert.strictEqual(node.description, undefined);
 	});
 });
 

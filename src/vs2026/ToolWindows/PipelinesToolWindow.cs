@@ -18,6 +18,7 @@ namespace PipelinesExplorer.VisualStudio.ToolWindows;
 internal sealed class PipelinesToolWindow : ToolWindow
 {
     private PipelinesToolWindowControl? _content;
+    private IDisposable? _settingsSubscription;
 
     // VisualStudio.Extensibility Output Window APIs (Microsoft.VisualStudio.Extensibility.Documents)
     // are still in preview, so the SDK ships an analyzer (VSEXTPREVIEW_OUTPUTWINDOW) that flags
@@ -76,7 +77,36 @@ internal sealed class PipelinesToolWindow : ToolWindow
         {
             ExtensionServices.Logger.Error("AdoAuthService initialization failed", ex);
         }
+
+        await InitializeSettingsAsync(cancellationToken).ConfigureAwait(false);
     }
+
+    // Plan 004: read Tools > Options > Pipelines Explorer once and keep the tree in
+    // sync on change. On any failure the view model keeps its default (descriptions on).
+#pragma warning disable VSEXTPREVIEW_SETTINGS
+    private async Task InitializeSettingsAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var settings = this.Extensibility.Settings();
+            var value = await settings.ReadEffectiveValueAsync(ExtensionSettings.ShowProjectDescriptions, cancellationToken).ConfigureAwait(false);
+            ExtensionServices.ViewModel.ApplyShowProjectDescriptions(value.ValueOrDefault(true));
+
+            _settingsSubscription = await settings.SubscribeAsync(
+                ExtensionSettings.ShowProjectDescriptions,
+                CancellationToken.None,
+                changed =>
+                {
+                    try { ExtensionServices.ViewModel.ApplyShowProjectDescriptions(changed.ValueOrDefault(true)); }
+                    catch (Exception ex) { ExtensionServices.Logger.Warn($"Could not apply Pipelines Explorer settings: {ex.Message}"); }
+                }).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            ExtensionServices.Logger.Warn($"Could not read Pipelines Explorer settings: {ex.Message}");
+        }
+    }
+#pragma warning restore VSEXTPREVIEW_SETTINGS
 
     public override Task<IRemoteUserControl> GetContentAsync(CancellationToken cancellationToken)
     {
@@ -88,6 +118,8 @@ internal sealed class PipelinesToolWindow : ToolWindow
     {
         if (disposing)
         {
+            _settingsSubscription?.Dispose();
+            _settingsSubscription = null;
             _content?.Dispose();
             _content = null;
         }

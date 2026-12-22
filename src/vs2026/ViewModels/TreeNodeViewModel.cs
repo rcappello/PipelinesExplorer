@@ -176,12 +176,12 @@ public sealed class OrganizationNode : TreeNodeViewModel
 [DataContract]
 public sealed class ProjectNode : TreeNodeViewModel
 {
-    public ProjectNode(AdoOrganization org, AdoProject project) : base(TreeNodeKind.Project)
+    public ProjectNode(AdoOrganization org, AdoProject project, bool showDescription = true) : base(TreeNodeKind.Project)
     {
         Organization = org;
         Project = project;
         Label = project.Name;
-        Description = ToSingleLine(project.Description);
+        SetDescriptionVisible(showDescription);
         Tooltip = project.Description ?? project.Name;
     }
 
@@ -190,6 +190,12 @@ public sealed class ProjectNode : TreeNodeViewModel
 
     [DataMember]
     public override string IconMoniker => "KnownMonikers.TeamProject";
+
+    /// <summary>Applies the <c>pipelinesExplorer.showProjectDescriptions</c> setting (plan 004).</summary>
+    public void SetDescriptionVisible(bool visible)
+    {
+        Description = visible ? ToSingleLine(Project.Description) : null;
+    }
 
     // Project descriptions are free text and may contain line breaks; collapse all
     // whitespace runs so the tree row stays one line high (full text stays in the tooltip).

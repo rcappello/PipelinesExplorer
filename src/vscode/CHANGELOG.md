@@ -6,6 +6,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **`pipelinesExplorer.showProjectDescriptions`** setting (default `true`, under **Settings → Extensions → Pipelines Explorer**) to show or hide the Azure DevOps project description next to each project name. The full description stays in the tooltip, and changes apply immediately without refreshing the tree.
+
 ## [0.4.0] - 2026-08-05
 
 ### Added

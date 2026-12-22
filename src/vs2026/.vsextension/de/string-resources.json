@@ -6,5 +6,8 @@
   "PipelinesExplorer.Command.SignOut.DisplayName": "Pipelines Explorer: Abmelden",
   "PipelinesExplorer.Command.SelectTenant.DisplayName": "Pipelines Explorer: Microsoft-Mandanten auswählen",  "PipelinesExplorer.Command.AddOrganization.DisplayName": "Pipelines Explorer: Azure DevOps-Organisation hinzufügen…",  "PipelinesExplorer.Command.Refresh.DisplayName": "Pipelines Explorer: Aktualisieren",
   "PipelinesExplorer.Command.Reset.DisplayName": "Pipelines Explorer: Alle Einstellungen zurücksetzen",
-  "PipelinesExplorer.Command.ShowLogs.DisplayName": "Pipelines Explorer: Protokolle anzeigen"
+  "PipelinesExplorer.Command.ShowLogs.DisplayName": "Pipelines Explorer: Protokolle anzeigen",
+  "PipelinesExplorer.Settings.Category.DisplayName": "Pipelines Explorer",
+  "PipelinesExplorer.Settings.ShowProjectDescriptions.DisplayName": "Projektbeschreibungen anzeigen",
+  "PipelinesExplorer.Settings.ShowProjectDescriptions.Description": "Zeigt die Azure DevOps-Projektbeschreibung neben jedem Projektnamen in der Struktur an. Die vollständige Beschreibung ist immer in der QuickInfo verfügbar."
 }

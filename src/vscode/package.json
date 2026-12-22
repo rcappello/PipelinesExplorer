@@ -41,6 +41,16 @@
   "main": "./dist/extension.js",
   "l10n": "./l10n",
   "contributes": {
+    "configuration": {
+      "title": "%configuration.title%",
+      "properties": {
+        "pipelinesExplorer.showProjectDescriptions": {
+          "type": "boolean",
+          "default": true,
+          "description": "%configuration.showProjectDescriptions.description%"
+        }
+      }
+    },
     "commands": [
       {
         "command": "pipelinesexplorer.signInWithMicrosoft",

@@ -44,6 +44,8 @@ public sealed class PipelinesViewModel : NotifyPropertyChangedObject
     // this flag so subsequent failures in the same broken session don't keep
     // re-showing the same modal. Cleared on session change / sign-in success.
     private bool _unauthorizedHandled;
+    // Plan 004: mirrors Tools > Options > Pipelines Explorer > Show project descriptions.
+    private volatile bool _showProjectDescriptions = true;
 
     // Add-organization panel state (plan 002 phase D). All bound to the
     // inline panel in PipelinesToolWindowControl.xaml.
@@ -595,10 +597,24 @@ public sealed class PipelinesViewModel : NotifyPropertyChangedObject
 
     private ProjectNode BuildProjectNode(AdoOrganization org, AdoProject project)
     {
-        var node = new ProjectNode(org, project);
+        var node = new ProjectNode(org, project, _showProjectDescriptions);
         node.Children.Add(new InfoNode(Strings.Tree_Loading, TreeNodeKind.Loading));
         SubscribeLazyLoad(node, () => LoadPipelinesAsync(node));
         return node;
+    }
+
+    /// <summary>
+    /// Applies the <c>pipelinesExplorer.showProjectDescriptions</c> setting to
+    /// future project nodes and, in place, to every project already loaded
+    /// (no re-fetch, expansion and filter state are preserved). Plan 004.
+    /// </summary>
+    public void ApplyShowProjectDescriptions(bool visible)
+    {
+        _showProjectDescriptions = visible;
+        foreach (var project in Roots.OfType<OrganizationNode>().SelectMany(o => o.Children.OfType<ProjectNode>()).ToList())
+        {
+            project.SetDescriptionVisible(visible);
+        }
     }
 
     private async Task LoadPipelinesAsync(ProjectNode node)

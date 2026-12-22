@@ -64,16 +64,22 @@ export class ProjectNode extends vscode.TreeItem {
 	constructor(
 		public readonly organization: AdoOrganization,
 		public readonly project: AdoProject,
+		showDescription = true,
 	) {
 		super(project.name, vscode.TreeItemCollapsibleState.Collapsed);
 		this.id = `proj:${organization.accountId}:${project.id}`;
 		this.contextValue = 'pipelinesexplorer.project';
 		this.iconPath = new vscode.ThemeIcon('project');
-		this.description = project.description;
+		this.setDescriptionVisible(showDescription);
 		this.tooltip = project.description ?? project.name;
 		this.accessibilityInformation = {
 			label: vscode.l10n.t('Project {0}', project.name),
 		};
+	}
+
+	/** Apply the `pipelinesExplorer.showProjectDescriptions` setting (plan 004). */
+	setDescriptionVisible(visible: boolean): void {
+		this.description = visible ? this.project.description : undefined;
 	}
 }
 
@@ -303,6 +309,13 @@ export function matchesFilterTerm(haystack: string | undefined, needle: string |
 	return haystack.toLowerCase().includes(needle);
 }
 
+const SHOW_PROJECT_DESCRIPTIONS_SETTING = 'pipelinesExplorer.showProjectDescriptions';
+
+/** Current value of `pipelinesExplorer.showProjectDescriptions` (plan 004). */
+function showProjectDescriptions(): boolean {
+	return vscode.workspace.getConfiguration().get<boolean>(SHOW_PROJECT_DESCRIPTIONS_SETTING, true);
+}
+
 /** Pick a VS Code codicon id for a given script kind. */
 function iconForScriptKind(kind: ScriptKind): string {
 	switch (kind) {
@@ -439,6 +452,27 @@ export class PipelinesTreeProvider implements vscode.TreeDataProvider<Node> {
 		this.auth.onDidChangeSession(() => this.refresh());
 		this.links.onDidChange(() => this.refresh());
 		this.branches.onDidChange(() => this.refresh());
+		vscode.workspace.onDidChangeConfiguration(e => {
+			if (e.affectsConfiguration(SHOW_PROJECT_DESCRIPTIONS_SETTING)) {
+				this.applyProjectDescriptionSetting();
+			}
+		});
+	}
+
+	/**
+	 * Re-apply the project-description setting to already-loaded project nodes
+	 * in place, so toggling it does not re-fetch data or collapse the tree.
+	 */
+	private applyProjectDescriptionSetting(): void {
+		const visible = showProjectDescriptions();
+		for (const children of this.nodeChildrenCache.values()) {
+			for (const node of children) {
+				if (node.kind === 'project') {
+					node.setDescriptionVisible(visible);
+					this._onDidChangeTreeData.fire(node);
+				}
+			}
+		}
 	}
 
 	/** Attach the TreeView so the provider can drive `reveal` after a filter scan. */
@@ -707,7 +741,7 @@ export class PipelinesTreeProvider implements vscode.TreeDataProvider<Node> {
 				const projects = await this.client.listProjects(element.organization.accountName);
 				return projects
 					.sort((a, b) => a.name.localeCompare(b.name))
-					.map(p => new ProjectNode(element.organization, p));
+					.map(p => new ProjectNode(element.organization, p, showProjectDescriptions()));
 			}
 
 			if (element.kind === 'project') {

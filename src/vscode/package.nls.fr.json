@@ -2,6 +2,8 @@
 	"_comment": "Machine-translated preview — please review by a native speaker before publishing.",
 	"displayName": "Pipelines Explorer",
 	"description": "Parcourez les pipelines Azure DevOps, explorez les modèles YAML et les scripts référencés (PowerShell, Bash, Cmd, Python, Azure CLI), et ouvrez les fichiers locaux correspondants.",
+	"configuration.title": "Pipelines Explorer",
+	"configuration.showProjectDescriptions.description": "Affiche la description du projet Azure DevOps à côté du nom de chaque projet dans l'arborescence de Pipelines Explorer. La description complète reste toujours disponible dans l'info-bulle.",
 	"command.signInWithMicrosoft.title": "Pipelines Explorer : Se connecter avec Microsoft",
 	"command.signInWithPat.title": "Pipelines Explorer : Se connecter avec un Personal Access Token",
 	"command.signOut.title": "Pipelines Explorer : Se déconnecter",
