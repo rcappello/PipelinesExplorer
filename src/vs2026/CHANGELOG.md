@@ -11,6 +11,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Fixed
 
 - The notice shown when adding an organization with a PAT no longer states an outdated retirement date for global PATs (1 December 2026, since postponed by Microsoft); it links to [aka.ms/GlobalPATDeprecation](https://aka.ms/GlobalPATDeprecation) for the current one.
+- The *Add Azure DevOps organization* flow was shown in English in every language; it is now translated into Italian, French, German, Spanish and Swedish.
 
 ## [0.4.1] - 2026-12-23
 
