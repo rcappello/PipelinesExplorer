@@ -12,6 +12,14 @@ or `vs2026`.
 
 ## [Unreleased]
 
+### Maintenance
+
+- `[vs2026]` The release workflow publishes with `madskristensen/publish-marketplace` v2.2.3, which pins a working `VsixPublisher`. The automatic 0.4.1 publish failed with `VS30063`, a known defect of `VsixPublisher` 18.13.1091 (the GitHub runner image ships Visual Studio 18.13).
+
+### Documentation
+
+- `[vscode]` `[vs2026]` READMEs: the global PAT retirement date is now 27 January 2027 (Microsoft postponed it from 1 December 2026).
+
 ## [0.4.1] - 2026-12-23
 
 ### Added

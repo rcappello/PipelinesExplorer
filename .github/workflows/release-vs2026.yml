@@ -99,7 +99,11 @@ jobs:
           "vsix=$($vsix.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Publish to Visual Studio Marketplace
-        uses: cezarypiatek/VsixPublisherAction@1.2
+        # Downloads a known-good VsixPublisher (18.12.1606) instead of using the one on
+        # the runner image (VS 18.13): 18.13.1091 fails every upload with a misleading VS30063
+        # "not authorized" error (madskristensen/publish-marketplace#4).
+        # Pinned to a commit because this step receives the publishing token.
+        uses: madskristensen/publish-marketplace@13c084dbc985120c3e88f5cb194df3b97f39ad3b # v2.2.3
         with:
           extension-file: ${{ steps.resolve.outputs.vsix }}
           publish-manifest-file: src/vs2026/publishManifest.json
