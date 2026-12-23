@@ -62,7 +62,7 @@ Pipelines
 2. Open the **Pipelines Explorer** view in the activity bar.
 3. Choose a sign-in method:
    - **Sign in with Microsoft** — uses VS Code's built-in Microsoft account. Recommended for organizations connected to Microsoft Entra ID.
-   - **Sign in with Personal Access Token** — paste a PAT with at least `Code (Read)`, `Build (Read)` and `Project and Team (Read)` scopes, and **`All accessible organizations`** as *Organizations* scope so the tree can enumerate every org your account can reach. See [PAT scope and the 1 Dec 2026 deprecation](#pat-scope-and-the-1-dec-2026-deprecation) below before you generate one.
+   - **Sign in with Personal Access Token** — paste a PAT with at least `Code (Read)`, `Build (Read)` and `Project and Team (Read)` scopes, and **`All accessible organizations`** as *Organizations* scope so the tree can enumerate every org your account can reach. See [PAT scope and the global PAT retirement](#pat-scope-and-the-global-pat-retirement) below before you generate one.
 4. Browse organizations → projects → repositories → pipelines.
 
 A header row at the top of the tree shows the active connection (account name and, for Microsoft sign-in, the current tenant). Clicking the row — or the **organization** icon next to **Refresh** in the view title bar — opens a quick-pick listing the Entra ID tenants your account belongs to, so you can switch tenant without signing out. The choice is persisted across restarts; **Reset** clears it.
@@ -150,7 +150,7 @@ Pipelines Explorer follows the
   (e.g. *"YAML file not found in the repository."*) are translated through the
   same `vscode.l10n` bundles used for the UI.
 
-## PAT scope and the 1 Dec 2026 deprecation
+## PAT scope and the global PAT retirement
 
 Pipelines Explorer supports **two** shapes of Azure DevOps Personal Access
 Token and picks the right flow automatically:
@@ -192,18 +192,19 @@ that it is remembered for the duration of the sign-in.
 ### Global PAT retirement
 
 Microsoft has announced the retirement of global PATs for Azure DevOps
-Services on **1 December 2026** ([aka.ms/GlobalPATDeprecation](https://aka.ms/GlobalPATDeprecation)).
-On that date every existing global PAT stops working and new ones can no
+Services on **27 January 2027**, postponed from 1 December 2026
+([aka.ms/GlobalPATDeprecation](https://aka.ms/GlobalPATDeprecation)).
+After that date every existing global PAT stops working and new ones can no
 longer be created. Azure DevOps *Server* is not affected.
 
 What this means for Pipelines Explorer:
 
-- **Until 1 Dec 2026** — both PAT shapes work; keep using *All accessible
+- **Until 27 Jan 2027** — both PAT shapes work; keep using *All accessible
   organizations* if you want the single-token enumeration path and are aware
   that the underlying endpoint is already best-effort ([plan 002 §1.1](https://github.com/rcappello/PipelinesExplorer/blob/main/.specify/plans/002-pat-per-org-fallback.md)).
 - **Recommended today** — use **Sign in with Microsoft**. Entra-backed
   sign-in is the durable path and is unaffected by the retirement.
-- **After 1 Dec 2026** — PAT sign-in continues to work in per-organization
+- **After 27 Jan 2027** — PAT sign-in continues to work in per-organization
   mode only. The extension already routes every request to the right
   per-org token so no UX regression is expected — you will just add one
   organization at a time.
