@@ -613,8 +613,10 @@ export class PipelinesTreeProvider implements vscode.TreeDataProvider<Node> {
 		if (!this.auth.session) {
 			return [];
 		}
-		const children = await this.fetchChildren(element);
-		this.populateChildCache(element, children);
+		// Serve cached children: tree-change events fired for display-only updates
+		// (filter, project-description setting) must not re-fetch from Azure DevOps.
+		// `refresh()` clears the cache when a real reload is wanted.
+		const children = await this.ensureLoaded(element);
 
 		this.applyGroupFilterCounts(children);
 
@@ -674,8 +676,8 @@ export class PipelinesTreeProvider implements vscode.TreeDataProvider<Node> {
 	/**
 	 * Returns the children of `element`, hitting `fetchChildren` (and
 	 * populating `nodeChildrenCache` + `parentByChildId`) only on cache miss.
-	 * Never applies the filter — used by the filter preload to force lazy
-	 * subtrees to materialise without polluting the tree UI.
+	 * Never applies the filter — `getChildren` applies it on top, and the
+	 * filter preload uses this directly to force lazy subtrees to materialise.
 	 */
 	private async ensureLoaded(element: Node | undefined): Promise<Node[]> {
 		const cacheKey = element?.id ?? PipelinesTreeProvider.ROOT_CACHE_KEY;

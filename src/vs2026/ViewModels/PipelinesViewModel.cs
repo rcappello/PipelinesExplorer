@@ -45,6 +45,7 @@ public sealed class PipelinesViewModel : NotifyPropertyChangedObject
     // re-showing the same modal. Cleared on session change / sign-in success.
     private bool _unauthorizedHandled;
     // Plan 004: mirrors Tools > Options > Pipelines Explorer > Show project descriptions.
+    private readonly System.Threading.Lock _projectDescriptionsGate = new();
     private volatile bool _showProjectDescriptions = true;
 
     // Add-organization panel state (plan 002 phase D). All bound to the
@@ -587,6 +588,17 @@ public sealed class PipelinesViewModel : NotifyPropertyChangedObject
             ReplaceList(node.Children, children.Count == 0
                 ? new TreeNodeViewModel[] { new InfoNode(Strings.Tree_NoProjects, TreeNodeKind.Info) }
                 : children);
+
+            // The setting may have changed while these nodes were being built and
+            // before they were published; re-apply the current value now that
+            // ApplyShowProjectDescriptions can see them (plan 004).
+            lock (_projectDescriptionsGate)
+            {
+                foreach (var project in children.OfType<ProjectNode>())
+                {
+                    project.SetDescriptionVisible(_showProjectDescriptions);
+                }
+            }
         }
         catch (Exception ex)
         {
@@ -610,10 +622,15 @@ public sealed class PipelinesViewModel : NotifyPropertyChangedObject
     /// </summary>
     public void ApplyShowProjectDescriptions(bool visible)
     {
-        _showProjectDescriptions = visible;
-        foreach (var project in Roots.OfType<OrganizationNode>().SelectMany(o => o.Children.OfType<ProjectNode>()).ToList())
+        // Serialized with the re-apply in LoadProjectsAsync so a change racing
+        // project-node publication cannot leave stale descriptions.
+        lock (_projectDescriptionsGate)
         {
-            project.SetDescriptionVisible(visible);
+            _showProjectDescriptions = visible;
+            foreach (var project in Roots.OfType<OrganizationNode>().SelectMany(o => o.Children.OfType<ProjectNode>()).ToList())
+            {
+                project.SetDescriptionVisible(visible);
+            }
         }
     }
 
