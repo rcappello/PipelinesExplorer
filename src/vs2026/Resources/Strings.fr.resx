@@ -87,7 +87,7 @@ Cliquez sur l'icône de l'organisation pour changer de locataire.</value></data>
   <data name="Tree_NoOrganizations_Pat" xml:space="preserve"><value>No Azure DevOps organizations added yet. Use "Add Azure DevOps organization…" to name one.</value></data>
   <data name="AddOrg_Header" xml:space="preserve"><value>Add Azure DevOps organization</value></data>
   <data name="AddOrg_RequiresPatSignIn" xml:space="preserve"><value>Add Azure DevOps organization requires PAT sign-in.</value></data>
-  <data name="AddOrg_DeprecationNotice" xml:space="preserve"><value>Global PATs retire on 1 December 2026 (aka.ms/GlobalPATDeprecation). Enter an organization name below to continue with a per-organization token.</value></data>
+  <data name="AddOrg_DeprecationNotice" xml:space="preserve"><value>Azure DevOps is retiring global PATs (aka.ms/GlobalPATDeprecation). Enter an organization name below to continue with a per-organization token.</value></data>
   <data name="AddOrg_OrgLabel" xml:space="preserve"><value>Organization</value></data>
   <data name="AddOrg_OrgHint" xml:space="preserve"><value>e.g. contoso</value></data>
   <data name="AddOrg_OrgFieldHelp" xml:space="preserve"><value>The exact organization identifier as it appears in your Azure DevOps URL (dev.azure.com/{org}).</value></data>

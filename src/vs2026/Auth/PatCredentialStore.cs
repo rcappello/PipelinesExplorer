@@ -15,8 +15,8 @@ namespace PipelinesExplorer.VisualStudio.Auth;
 /// <list type="bullet">
 ///   <item>A <b>global</b> slot backed by the Windows Credential Manager target
 ///     <see cref="TargetName"/>. Holds an <i>All accessible organizations</i>
-///     PAT — the historical behavior. Still readable/writable after
-///     1 Dec 2026 but expected to become empty over time.</item>
+///     PAT — the historical behavior. Still readable/writable after the
+///     global PAT retirement but expected to become empty over time.</item>
 ///   <item><b>Per-organization</b> slots backed by
 ///     <see cref="PerOrgTargetPrefix"/><c>{canonical-org}</c> targets. One PAT
 ///     per Azure DevOps organization. Introduced by plan

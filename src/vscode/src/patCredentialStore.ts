@@ -32,7 +32,7 @@ export interface PerOrgPat {
  *
  * - A **global** slot (`GLOBAL_SECRET_KEY`) that holds an *All accessible
  *   organizations* PAT — the historical behavior. Still readable/writable
- *   after 1 Dec 2026 but expected to become empty over time.
+ *   after the global PAT retirement but expected to become empty over time.
  * - **Per-organization** slots (`PER_ORG_SECRET_PREFIX + <org>`) that hold
  *   one PAT scoped to a single Azure DevOps organization. Introduced by
  *   plan `002-pat-per-org-fallback` because

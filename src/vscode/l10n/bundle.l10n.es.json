@@ -101,7 +101,7 @@
 	"Filter active: {0} — {1} result(s)": "Filtro activo: {0} — {1} resultado(s)",
 	"Filter active: {0} — {1} result(s) (scope capped at {2} pipelines)": "Filtro activo: {0} — {1} resultado(s) (ámbito limitado a {2} pipelines)",
 	"Filter searches every organization, project and repository the signed-in identity can see. YAML analysis is capped at {0} pipelines.": "El filtro busca en todas las organizaciones, proyectos y repositorios visibles para la identidad conectada. El análisis YAML está limitado a {0} pipelines.",
-	"Global Azure DevOps PATs are being retired on 1 December 2026 (aka.ms/GlobalPATDeprecation). Enter an organization name below to continue with a per-organization token.": "Global Azure DevOps PATs are being retired on 1 December 2026 (aka.ms/GlobalPATDeprecation). Enter an organization name below to continue with a per-organization token.",
+	"Azure DevOps is retiring global PATs (aka.ms/GlobalPATDeprecation). Enter an organization name below to continue with a per-organization token.": "Azure DevOps is retiring global PATs (aka.ms/GlobalPATDeprecation). Enter an organization name below to continue with a per-organization token.",
 	"Pipelines Explorer is not fully initialized. Try again in a moment.": "Pipelines Explorer is not fully initialized. Try again in a moment.",
 	"Added organization \"{0}\".": "Added organization \"{0}\".",
 	"The token was rejected for organization \"{0}\". This can happen if the token is invalid, revoked, or not scoped to this organization.": "The token was rejected for organization \"{0}\". This can happen if the token is invalid, revoked, or not scoped to this organization.",

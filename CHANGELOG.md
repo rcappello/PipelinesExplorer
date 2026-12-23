@@ -12,6 +12,10 @@ or `vs2026`.
 
 ## [Unreleased]
 
+### Fixed
+
+- `[vscode]` `[vs2026]` The notice shown when adding an organization with a PAT no longer states an outdated retirement date for global PATs (1 December 2026, since postponed by Microsoft); it links to [aka.ms/GlobalPATDeprecation](https://aka.ms/GlobalPATDeprecation) for the current one.
+
 ### Maintenance
 
 - `[vs2026]` The release workflow publishes with `madskristensen/publish-marketplace` v2.2.3, which pins a working `VsixPublisher`. The automatic 0.4.1 publish failed with `VS30063`, a known defect of `VsixPublisher` 18.13.1091 (the GitHub runner image ships Visual Studio 18.13).

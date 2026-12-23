@@ -251,7 +251,7 @@ export class AuthService implements vscode.Disposable {
 			return;
 		}
 		const deprecationNotice = vscode.l10n.t(
-			'Global Azure DevOps PATs are being retired on 1 December 2026 (aka.ms/GlobalPATDeprecation). Enter an organization name below to continue with a per-organization token.',
+			'Azure DevOps is retiring global PATs (aka.ms/GlobalPATDeprecation). Enter an organization name below to continue with a per-organization token.',
 		);
 		vscode.window.showInformationMessage(deprecationNotice);
 		const addedOrg = await this.promptAndAddOrganization(rawPat);
