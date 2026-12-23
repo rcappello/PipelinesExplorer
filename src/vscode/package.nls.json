@@ -1,6 +1,8 @@
 {
 	"displayName": "Pipelines Explorer",
 	"description": "Browse Azure DevOps pipelines, drill into referenced YAML templates and scripts (PowerShell, Bash, Cmd, Python, Azure CLI), and jump to the local files in your workspace.",
+	"configuration.title": "Pipelines Explorer",
+	"configuration.showProjectDescriptions.description": "Show the Azure DevOps project description next to each project name in the Pipelines Explorer tree. The full description is always available in the tooltip.",
 	"command.signInWithMicrosoft.title": "Pipelines Explorer: Sign in with Microsoft",
 	"command.signInWithPat.title": "Pipelines Explorer: Sign in with Personal Access Token",
 	"command.signOut.title": "Pipelines Explorer: Sign out",

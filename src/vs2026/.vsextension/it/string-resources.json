@@ -8,5 +8,8 @@
   "PipelinesExplorer.Command.AddOrganization.DisplayName": "Pipelines Explorer: Aggiungi organizzazione Azure DevOps…",
   "PipelinesExplorer.Command.Refresh.DisplayName": "Pipelines Explorer: Aggiorna",
   "PipelinesExplorer.Command.Reset.DisplayName": "Pipelines Explorer: Reimposta tutte le impostazioni",
-  "PipelinesExplorer.Command.ShowLogs.DisplayName": "Pipelines Explorer: Mostra log"
+  "PipelinesExplorer.Command.ShowLogs.DisplayName": "Pipelines Explorer: Mostra log",
+  "PipelinesExplorer.Settings.Category.DisplayName": "Pipelines Explorer",
+  "PipelinesExplorer.Settings.ShowProjectDescriptions.DisplayName": "Mostra le descrizioni dei progetti",
+  "PipelinesExplorer.Settings.ShowProjectDescriptions.Description": "Mostra la descrizione del progetto Azure DevOps accanto al nome di ogni progetto nell'albero. La descrizione completa è sempre disponibile nel tooltip."
 }

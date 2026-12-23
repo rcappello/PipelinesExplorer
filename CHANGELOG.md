@@ -12,6 +12,36 @@ or `vs2026`.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-23
+
+### Added
+
+- `[vscode]` `[vs2026]` **Show project descriptions** setting (`pipelinesExplorer.showProjectDescriptions`, on by default) in VS Code Settings and in VS 2026 **Tools → Options → Pipelines Explorer**. When off, project nodes show only the name; the tooltip keeps the full description. Changes apply immediately without refreshing the tree (plan 004). In VS 2026 it uses the VisualStudio.Extensibility Settings API, still in preview in SDK 17.14.
+
+### Fixed
+
+- `[vs2026]` Project descriptions containing line breaks no longer stretch tree rows over several lines; they are collapsed to a single line, with the full text in the tooltip.
+- `[vs2026]` Bash, `script:` / command-line and Azure CLI script nodes had no icon because they referenced image monikers that do not exist in Visual Studio; they now use the Terminal, Console and Azure icons.
+
+### Security
+
+- `[vs2026]` `YamlDotNet` 17.1.0 → 18.1.2, clearing the high-severity advisory [GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h).
+- `[vs2026]` `MessagePack` / `MessagePack.Annotations` override 2.5.302 → 2.5.303.
+
+### Changed
+
+- `[vs2026]` The VSIX manifest and extension metadata link to the GitHub release notes of the installed version.
+
+### Maintenance
+
+- `[vscode]` Development tooling only (not shipped): `@vscode/vsce` 4.1.1 (packaging requires Node.js 22) and Dependabot lockfile bumps of transitive dev dependencies.
+- `[vscode]` Debug configurations set `autoAttachChildProcesses` to work around HTTPS requests hanging under F5 since VS Code 1.151 ([microsoft/vscode#353766](https://github.com/microsoft/vscode/issues/353766)).
+
+### Documentation
+
+- `[vs2026]` README: fixed local install and Experimental hive instructions (VS 2026 installs under `Microsoft Visual Studio\18\<Edition>`; `VSIXInstaller /rootSuffix:Exp` installs into the main instance; F5 is the supported Experimental hive path).
+- `[vscode]` `[vs2026]` READMEs: new *Settings* section.
+
 ## [0.4.0] - 2026-08-05
 
 ### Added
@@ -82,4 +112,4 @@ or `vs2026`.
 ## VS Code client
 
 See [`src/vscode/CHANGELOG.md`](src/vscode/CHANGELOG.md) for the full history
-of the VS Code extension (latest: 0.4.0).
+of the VS Code extension (latest: 0.4.1).

@@ -8,13 +8,20 @@ import {
 	normalizeFilterTerm,
 	pipelineMatchesFilter,
 	PipelineNode,
+	PipelinesTreeProvider,
+	ProjectNode,
 } from '../pipelinesTreeProvider';
 import type {
+	AdoClient,
 	AdoOrganization,
 	AdoPipeline,
 	AdoPipelineDetail,
 	AdoProject,
 } from '../adoClient';
+import type { AuthService } from '../authService';
+import type { LoggingService } from '../LoggingService';
+import type { RepoBranchService } from '../repoBranchService';
+import type { WorkspaceLinkService } from '../workspaceLinkService';
 
 suite('Extension Test Suite', () => {
 	vscode.window.showInformationMessage('Start all tests.');
@@ -79,6 +86,48 @@ suite('Filter helpers', () => {
 			assert.strictEqual(pipelineMatchesFilter(node, 'ci'), true);
 			assert.strictEqual(pipelineMatchesFilter(node, 'deploy'), false);
 		});
+	});
+});
+
+suite('ProjectNode description (plan 004)', () => {
+	const org: AdoOrganization = { accountId: 'a', accountName: 'org', accountUri: 'https://dev.azure.com/org' };
+	const project: AdoProject = { id: 'p1', name: 'proj', description: '[MS Internal]\nCatalog', url: '', state: 'wellFormed' };
+
+	test('hides the description when the setting is off, keeping it in the tooltip', () => {
+		const node = new ProjectNode(org, project, false);
+		assert.strictEqual(node.description, undefined);
+		assert.strictEqual(node.tooltip, project.description);
+	});
+
+	test('setDescriptionVisible toggles the description in place', () => {
+		const node = new ProjectNode(org, project, false);
+		node.setDescriptionVisible(true);
+		assert.strictEqual(node.description, project.description);
+		node.setDescriptionVisible(false);
+		assert.strictEqual(node.description, undefined);
+	});
+
+	test('getChildren serves cached children instead of re-fetching (display-only tree updates)', async () => {
+		let listPipelinesCalls = 0;
+		const noopEvent = () => ({ dispose() { /* no-op */ } });
+		const client = { listPipelines: async () => { listPipelinesCalls++; return []; } } as unknown as AdoClient;
+		const auth = { session: { kind: 'pat' }, onDidChangeSession: noopEvent } as unknown as AuthService;
+		const logger = { logDebug() { }, logInfo() { }, logWarning() { }, logError() { } } as unknown as LoggingService;
+		const watcher = { onDidChange: noopEvent };
+		const provider = new PipelinesTreeProvider(
+			client, auth, logger,
+			watcher as unknown as WorkspaceLinkService,
+			watcher as unknown as RepoBranchService,
+		);
+		const node = new ProjectNode(org, project);
+
+		await provider.getChildren(node);
+		await provider.getChildren(node);
+		assert.strictEqual(listPipelinesCalls, 1);
+
+		provider.refresh();
+		await provider.getChildren(node);
+		assert.strictEqual(listPipelinesCalls, 2);
 	});
 });
 

@@ -103,6 +103,14 @@ When you link a workspace folder that is a Git working copy, the extension auto-
 | Link / Unlink Workspace Folder | Available from the repository node context menu. |
 | Select Branch… | Available from the repository node context menu. Overrides the branch from which YAML is read. |
 
+## Settings
+
+Open **File → Preferences → Settings** and search for *Pipelines Explorer* (under **Extensions**).
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `pipelinesExplorer.showProjectDescriptions` | `true` | Show the Azure DevOps project description next to each project name. When off, only the name is shown; the full description stays available in the tooltip. Changes apply immediately, without refreshing the tree. |
+
 ## Languages
 
 The brand prefix **Pipelines Explorer** is preserved in every locale (untranslated).

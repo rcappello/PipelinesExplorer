@@ -2,6 +2,8 @@
 	"_comment": "Machine-translated preview — please review by a native speaker before publishing.",
 	"displayName": "Pipelines Explorer",
 	"description": "Durchsuchen Sie Azure DevOps-Pipelines, untersuchen Sie referenzierte YAML-Vorlagen und Skripte (PowerShell, Bash, Cmd, Python, Azure CLI) und öffnen Sie die zugehörigen lokalen Dateien.",
+	"configuration.title": "Pipelines Explorer",
+	"configuration.showProjectDescriptions.description": "Zeigt die Azure DevOps-Projektbeschreibung neben jedem Projektnamen in der Pipelines Explorer-Struktur an. Die vollständige Beschreibung ist immer in der QuickInfo verfügbar.",
 	"command.signInWithMicrosoft.title": "Pipelines Explorer: Mit Microsoft anmelden",
 	"command.signInWithPat.title": "Pipelines Explorer: Mit Personal Access Token anmelden",
 	"command.signOut.title": "Pipelines Explorer: Abmelden",

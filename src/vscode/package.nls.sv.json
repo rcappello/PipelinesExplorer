@@ -2,6 +2,8 @@
 	"_comment": "Machine-translated preview — please review by a native speaker before publishing.",
 	"displayName": "Pipelines Explorer",
 	"description": "Bläddra bland Azure DevOps-pipelines, utforska refererade YAML-mallar och skript (PowerShell, Bash, Cmd, Python, Azure CLI) och öppna motsvarande lokala filer.",
+	"configuration.title": "Pipelines Explorer",
+	"configuration.showProjectDescriptions.description": "Visa Azure DevOps-projektbeskrivningen bredvid varje projektnamn i Pipelines Explorer-trädet. Den fullständiga beskrivningen finns alltid i knappbeskrivningen.",
 	"command.signInWithMicrosoft.title": "Pipelines Explorer: Logga in med Microsoft",
 	"command.signInWithPat.title": "Pipelines Explorer: Logga in med Personal Access Token",
 	"command.signOut.title": "Pipelines Explorer: Logga ut",

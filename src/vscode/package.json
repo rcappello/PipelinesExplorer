@@ -2,7 +2,7 @@
   "name": "vscode-pipelinesexplorer",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "publisher": "RiccardoCappello",
   "author": {
     "name": "Riccardo Cappello"
@@ -41,6 +41,16 @@
   "main": "./dist/extension.js",
   "l10n": "./l10n",
   "contributes": {
+    "configuration": {
+      "title": "%configuration.title%",
+      "properties": {
+        "pipelinesExplorer.showProjectDescriptions": {
+          "type": "boolean",
+          "default": true,
+          "description": "%configuration.showProjectDescriptions.description%"
+        }
+      }
+    },
     "commands": [
       {
         "command": "pipelinesexplorer.signInWithMicrosoft",

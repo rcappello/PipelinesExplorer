@@ -14,6 +14,7 @@ Browse Azure DevOps pipelines without leaving Visual Studio. Drill into the YAML
 - **Per-repository branch override** (vertical scrollable picker) when you need to inspect a non-default branch.
 - **Workspace ↔ pipeline linking**: bind a project/repo node to a folder under your loaded solution and open referenced YAML / script files with a single click.
 - **Filter by name**: type in the filter box at the top of the tool window to shrink the tree to pipelines, templates and scripts whose name contains a substring; the scan covers every organization / project / repository the signed-in identity can see and recurses into same-repo templates.
+- **Configurable** from **Tools → Options → Pipelines Explorer** (e.g. show or hide project descriptions in the tree).
 - **Localized UI** in English (default), Italian, French, German, Spanish, and Swedish — follows the Visual Studio display language.
 - **Accessible by design**: keyboard-only navigation, screen reader names, theme-aware brushes (light / dark / high-contrast).
 

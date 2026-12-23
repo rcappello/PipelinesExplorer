@@ -8,5 +8,8 @@
   "PipelinesExplorer.Command.AddOrganization.DisplayName": "Pipelines Explorer: Lägg till Azure DevOps-organisation…",
   "PipelinesExplorer.Command.Refresh.DisplayName": "Pipelines Explorer: Uppdatera",
   "PipelinesExplorer.Command.Reset.DisplayName": "Pipelines Explorer: Återställ alla inställningar",
-  "PipelinesExplorer.Command.ShowLogs.DisplayName": "Pipelines Explorer: Visa loggar"
+  "PipelinesExplorer.Command.ShowLogs.DisplayName": "Pipelines Explorer: Visa loggar",
+  "PipelinesExplorer.Settings.Category.DisplayName": "Pipelines Explorer",
+  "PipelinesExplorer.Settings.ShowProjectDescriptions.DisplayName": "Visa projektbeskrivningar",
+  "PipelinesExplorer.Settings.ShowProjectDescriptions.Description": "Visa Azure DevOps-projektbeskrivningen bredvid varje projektnamn i trädet. Den fullständiga beskrivningen finns alltid i knappbeskrivningen."
 }

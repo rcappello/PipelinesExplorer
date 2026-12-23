@@ -176,12 +176,12 @@ public sealed class OrganizationNode : TreeNodeViewModel
 [DataContract]
 public sealed class ProjectNode : TreeNodeViewModel
 {
-    public ProjectNode(AdoOrganization org, AdoProject project) : base(TreeNodeKind.Project)
+    public ProjectNode(AdoOrganization org, AdoProject project, bool showDescription = true) : base(TreeNodeKind.Project)
     {
         Organization = org;
         Project = project;
         Label = project.Name;
-        Description = project.Description;
+        SetDescriptionVisible(showDescription);
         Tooltip = project.Description ?? project.Name;
     }
 
@@ -190,6 +190,20 @@ public sealed class ProjectNode : TreeNodeViewModel
 
     [DataMember]
     public override string IconMoniker => "KnownMonikers.TeamProject";
+
+    /// <summary>Applies the <c>pipelinesExplorer.showProjectDescriptions</c> setting (plan 004).</summary>
+    public void SetDescriptionVisible(bool visible)
+    {
+        Description = visible ? ToSingleLine(Project.Description) : null;
+    }
+
+    // Project descriptions are free text and may contain line breaks; collapse all
+    // whitespace runs so the tree row stays one line high (full text stays in the tooltip).
+    private static string? ToSingleLine(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) { return null; }
+        return string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+    }
 }
 
 [DataContract]
@@ -507,13 +521,15 @@ public sealed class ScriptNode : TreeNodeViewModel
     public override bool CanOpen => !string.IsNullOrEmpty(Reference.FilePath)
         || (Reference.Inline && Reference.Line is int l && l > 0);
 
+    // Every name must exist in Microsoft.VisualStudio.Imaging.KnownMonikers: an
+    // unknown name renders no icon at all (e.g. BashFile / BATFile / AzureLogo).
     private static string IconForKind(ScriptKind kind, bool inline) => kind switch
     {
         ScriptKind.PowerShell => inline ? "KnownMonikers.PowershellInteractiveWindow" : "KnownMonikers.PowershellFile",
-        ScriptKind.Bash => "KnownMonikers.BashFile",
-        ScriptKind.Cmd => "KnownMonikers.BATFile",
+        ScriptKind.Bash => "KnownMonikers.TerminalReadWrite",
+        ScriptKind.Cmd => "KnownMonikers.Console",
         ScriptKind.Python => "KnownMonikers.PYFileNode",
-        ScriptKind.AzureCli => "KnownMonikers.AzureLogo",
+        ScriptKind.AzureCli => "KnownMonikers.Azure",
         _ => "KnownMonikers.Console",
     };
 
