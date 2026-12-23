@@ -15,6 +15,7 @@ or `vs2026`.
 ### Maintenance
 
 - `[vs2026]` The release workflow publishes with `madskristensen/publish-marketplace` v2.2.3, which pins a working `VsixPublisher`. The automatic 0.4.1 publish failed with `VS30063`, a known defect of `VsixPublisher` 18.13.1091 (the GitHub runner image ships Visual Studio 18.13).
+- `[vscode]` `[vs2026]` The release workflows publish through Marketplace Trusted Publishing (GitHub OIDC) instead of stored PATs, ahead of the global PAT retirement.
 
 ### Documentation
 

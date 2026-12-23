@@ -76,8 +76,13 @@ jobs:
     needs: build
     if: startsWith(github.ref, 'refs/tags/vs2026-v')
     runs-on: windows-latest
-    # The 'marketplace' environment scopes the VC_MARKETPLACE_PAT secret.
-    # No reviewer gate (intentional — tag push is the gate).
+    # Trusted Publishing: the job exchanges a GitHub OIDC token for a short-lived
+    # Marketplace credential, so no PAT is stored. It needs a policy on the publisher's
+    # "Trusted Publishing" page matching this repository, workflow file and environment.
+    permissions:
+      contents: read
+      id-token: write
+    # No reviewer gate on the environment (intentional — tag push is the gate).
     environment:
       name: marketplace
       url: https://marketplace.visualstudio.com/items?itemName=RiccardoCappello.PipelinesExplorer-VisualStudio
@@ -102,10 +107,10 @@ jobs:
         # Downloads a known-good VsixPublisher (18.12.1606) instead of using the one on
         # the runner image (VS 18.13): 18.13.1091 fails every upload with a misleading VS30063
         # "not authorized" error (madskristensen/publish-marketplace#4).
-        # Pinned to a commit because this step receives the publishing token.
+        # Pinned to a commit because this step receives the publishing credential.
         uses: madskristensen/publish-marketplace@13c084dbc985120c3e88f5cb194df3b97f39ad3b # v2.2.3
         with:
           extension-file: ${{ steps.resolve.outputs.vsix }}
           publish-manifest-file: src/vs2026/publishManifest.json
-          personal-access-code: ${{ secrets.VC_MARKETPLACE_PAT }}
+          oidc: true
 

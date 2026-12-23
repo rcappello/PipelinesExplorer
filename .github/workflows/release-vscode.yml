@@ -57,8 +57,13 @@ jobs:
     needs: build
     if: startsWith(github.ref, 'refs/tags/vscode-v')
     runs-on: ubuntu-latest
-    # The 'marketplace' environment scopes the VSCE_PAT secret. No reviewer
-    # gate (intentional — single-maintainer private repo, tag push is the gate).
+    # Trusted Publishing: the job exchanges a GitHub OIDC token for a short-lived
+    # Marketplace credential, so no PAT is stored. It needs a policy on the publisher's
+    # "Trusted Publishing" page matching this repository, workflow file and environment.
+    permissions:
+      contents: read
+      id-token: write
+    # No reviewer gate on the environment (intentional — tag push is the gate).
     environment:
       name: marketplace
       url: https://marketplace.visualstudio.com/items?itemName=RiccardoCappello.vscode-pipelinesexplorer
@@ -74,7 +79,6 @@ jobs:
           path: artifact
 
       - name: Publish to VS Code Marketplace
-        run: npx @vscode/vsce publish --packagePath artifact/pipelines-explorer.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        # --oidc requires vsce 4 or later.
+        run: npx --yes @vscode/vsce@4 publish --oidc --packagePath artifact/pipelines-explorer.vsix
 
